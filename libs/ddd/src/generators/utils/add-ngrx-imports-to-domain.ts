@@ -1,6 +1,6 @@
-import { insertNgModuleProperty } from '@nx/angular/src/generators/utils';
+import { insertNgModuleProperty } from './ng-module-utils';
 import { Tree } from '@nx/devkit';
-import { classify, dasherize } from '@nx/devkit/src/utils/string-utils';
+import { strings } from '@angular-devkit/core';
 import { addImportToTsModule } from './addToNgModule';
 import { fileContains } from './fileContains';
 
@@ -14,15 +14,15 @@ export function addNgrxImportsToDomain(
   modulePath: string,
   entityName: string
 ): void {
-  const pathPrefix = `./+state/${dasherize(entityName)}/${dasherize(
+  const pathPrefix = `./+state/${strings.dasherize(
     entityName
-  )}`;
+  )}/${strings.dasherize(entityName)}`;
   const reducerPath = `${pathPrefix}.reducer`;
-  const reducerImports = `from${classify(entityName)}`;
-  const effectsName = `${classify(entityName)}Effects`;
+  const reducerImports = `from${strings.classify(entityName)}`;
+  const effectsName = `${strings.classify(entityName)}Effects`;
   const effectsPath = `${pathPrefix}.effects`;
 
-  const classfiedEntityName = classify(entityName);
+  const classfiedEntityName = strings.classify(entityName);
   const fromFeature = `from${classfiedEntityName}`;
   const storeForFeature = `StoreModule.forFeature(${fromFeature}.${classfiedEntityName.toUpperCase()}_FEATURE_KEY, ${fromFeature}.reducer)`;
   const effectsForFeature = `EffectsModule.forFeature([${effectsName}])`;

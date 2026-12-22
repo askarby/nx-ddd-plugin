@@ -1,7 +1,7 @@
 import { Tree } from '@nx/devkit';
 import * as ts from 'typescript';
 import { insertImport } from '@nx/js';
-import { insertNgModuleProperty } from '@nx/angular/src/generators/utils';
+import { insertNgModuleProperty } from './ng-module-utils';
 
 export function addDeclarationToNgModule(
   tree: Tree,

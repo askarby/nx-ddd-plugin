@@ -15,7 +15,7 @@ import { DomainOptions } from './schema';
 import { updateDepConst } from '../utils/update-dep-const';
 import { wrapAngularDevkitSchematic } from '@nx/devkit/ngcli-adapter';
 import { insertImport } from '@nx/js';
-import { insertNgModuleImport } from '@nx/angular/src/generators/utils';
+import { insertNgModuleImport } from '../utils/ng-module-utils';
 import * as ts from 'typescript';
 import { NGRX_VERSION } from '../utils/ngrx-version';
 import { getNpmScope } from '../utils/npm';
