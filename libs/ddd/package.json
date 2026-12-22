@@ -1,6 +1,6 @@
 {
   "name": "@angular-architects/ddd",
-  "version": "22.0.0",
+  "version": "22.1.0",
   "license": "MIT",
   "author": "Manfred Steyer",
   "description": "Nx plugin for structuring a monorepo with domain driven design",
