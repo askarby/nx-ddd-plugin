@@ -38,17 +38,31 @@ function convertToStandaloneApp(
   tree.delete(appModulePath);
   tree.delete(welcomePath);
 
+  const templateOptions = {
+    ngrx: options.ngrx,
+    npmScope: names(options.npmScope).fileName,
+    ...names(options.name),
+    tmpl: '',
+  };
+
   generateFiles(
     tree,
     joinPathFragments(__dirname, './files/standalone-app'),
     options.srcRoot,
-    {
-      ngrx: options.ngrx,
-      npmScope: names(options.npmScope).fileName,
-      ...names(options.name),
-      tmpl: '',
-    }
+    templateOptions
   );
+
+  // Nx generates `app.component.*` for older Angular versions and `app.*`
+  // for newer ones. Only replace the component files for the former, so the
+  // files of the installed Nx generator are never duplicated.
+  if (tree.exists(joinPathFragments(options.srcRoot, 'app/app.component.ts'))) {
+    generateFiles(
+      tree,
+      joinPathFragments(__dirname, './files/standalone-app-component'),
+      options.srcRoot,
+      templateOptions
+    );
+  }
 }
 
 export default async function (tree: Tree, options: DomainOptions) {

@@ -1,7 +1,9 @@
 import { Tree } from '@nx/devkit';
 import * as path from 'path';
+import { allowEmptyTests } from './allow-empty-tests';
 
 export function deleteDefaultComponent(tree: Tree, finalDirectory: string, finalName: string, deleteIndex = true): void {
+    allowEmptyTests(tree, finalDirectory);
     const dirToDel = path.join(finalDirectory, 'src', 'lib', finalName);
     //console.log('dirToDel', dirToDel);
     let deleted = false;

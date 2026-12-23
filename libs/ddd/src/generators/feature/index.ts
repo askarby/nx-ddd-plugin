@@ -90,7 +90,12 @@ export default async function (tree: Tree, options: FeatureOptions) {
   const appModulePath = `apps/${appDirectoryAndName}/src/app/app.module.ts`;
 
   const requiredAppCompPath = `apps/${appDirectoryAndName}/src/app/app.component.ts`;
-  if (!options.noApp && !tree.exists(requiredAppCompPath)) {
+  const requiredAppCompPathNx24 = `apps/${appDirectoryAndName}/src/app/app.ts`;
+  if (
+    !options.noApp &&
+    !tree.exists(requiredAppCompPath) &&
+    !tree.exists(requiredAppCompPathNx24)
+  ) {
     throw new Error(
       `Specified app ${options.app} does not exist: ${requiredAppCompPath} expected!`
     );
